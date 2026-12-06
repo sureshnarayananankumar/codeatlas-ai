@@ -58,7 +58,7 @@ public class GovernanceController {
                 "authentication", "JWT (HS256, 30 min access / 12 h refresh); personal API tokens (SHA-256 hashed, max DEVELOPER rights)",
                 "rbac", List.of("DEMO", "VIEWER", "DEVELOPER", "MAINTAINER", "ADMIN"),
                 "rateLimits", Maps.of("perUserPerMinute", props.security().rateLimitPerMinute(), "demoPerMinute", props.security().demoRateLimitPerMinute(),
-                        "anonymousPerMinute", 20, "backend", props.integrations().redisEnabled() ? "redis" : "in-memory"),
+                        "anonymousPerMinute", props.security().anonymousRateLimitPerMinute(), "backend", props.integrations().redisEnabled() ? "redis" : "in-memory"),
                 "agentBudgets", Maps.of("maxSteps", a.maxSteps(), "maxToolCalls", a.maxToolCalls(), "maxDelegationDepth", a.maxDepth(),
                         "maxTokens", a.maxTokens(), "timeoutSeconds", a.timeoutSeconds(), "approvalTimeoutSeconds", a.approvalTimeoutSeconds(),
                         "maxConcurrentRunsPerTenant", a.maxConcurrentRunsPerTenant()),

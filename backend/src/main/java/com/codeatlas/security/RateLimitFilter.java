@@ -31,7 +31,8 @@ public class RateLimitFilter extends OncePerRequestFilter {
         int demoPerMin = props.security().demoRateLimitPerMinute();
         this.normal = new TokenBucketRateLimiter(perMin, perMin / 60.0);
         this.demo = new TokenBucketRateLimiter(demoPerMin, demoPerMin / 60.0);
-        this.anonymous = new TokenBucketRateLimiter(20, 20 / 60.0);
+        int anonPerMin = Math.max(1, props.security().anonymousRateLimitPerMinute());
+        this.anonymous = new TokenBucketRateLimiter(anonPerMin, anonPerMin / 60.0);
         this.redis = props.integrations().redisEnabled() ? redis : null;
     }
 
@@ -54,7 +55,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
         } else {
             key = "ip:" + req.getRemoteAddr();
             bucket = anonymous;
-            limit = 20;
+            limit = props.security().anonymousRateLimitPerMinute();
         }
         boolean allowed;
         long retryAfter;

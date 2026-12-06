@@ -250,7 +250,7 @@ CREATE TABLE mcp_servers (
     tenant_id       UUID         NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
     name            VARCHAR(80)  NOT NULL,
     description     VARCHAR(300),
-    transport       VARCHAR(20)  NOT NULL,
+    transport       VARCHAR(40)  NOT NULL,
     endpoint        VARCHAR(300),
     command         VARCHAR(300),
     tools           TEXT,

@@ -44,6 +44,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "codeatlas.security.encryption-key=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
         "codeatlas.security.rate-limit-per-minute=1000",
         "codeatlas.security.demo-rate-limit-per-minute=1000",
+        "codeatlas.security.anonymous-rate-limit-per-minute=1000",
         "codeatlas.demo.enabled=true",
         "codeatlas.demo.admin-password=Admin-Password-For-Tests-1",
         "codeatlas.demo.demo-password=demo-pass-for-tests"

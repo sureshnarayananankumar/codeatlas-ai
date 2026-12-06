@@ -6,7 +6,8 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public record AppProperties(Security security, Demo demo, Providers providers, Integrations integrations, Agents agents) {
 
     public record Security(String jwtSecret, String encryptionKey, int accessTokenMinutes, int refreshTokenHours,
-                           String corsOrigins, int rateLimitPerMinute, int demoRateLimitPerMinute, String allowedPrivateHosts) {
+                           String corsOrigins, int rateLimitPerMinute, int demoRateLimitPerMinute, int anonymousRateLimitPerMinute,
+                           String allowedPrivateHosts) {
     }
 
     public record Demo(boolean enabled, String adminEmail, String adminPassword, String demoEmail, String demoPassword,

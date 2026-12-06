@@ -21,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class SecurityPrimitivesTest {
 
     static AppProperties props(String jwt, String enc) {
-        return new AppProperties(new AppProperties.Security(jwt, enc, 30, 12, "http://localhost:4200", 120, 30, ""),
+        return new AppProperties(new AppProperties.Security(jwt, enc, 30, 12, "http://localhost:4200", 120, 30, 20, ""),
                 new AppProperties.Demo(false, "a@x", null, "d@x", null, 10, 10),
                 new AppProperties.Providers(null, "m", "e", null, null, null, null, null, null, "us-east-1", 30),
                 new AppProperties.Integrations(false, false, null),

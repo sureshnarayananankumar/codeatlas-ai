@@ -65,6 +65,6 @@ test('theme toggle switches to dark mode', async ({ page }) => {
   await login(page);
   const before = await page.evaluate(() => document.documentElement.dataset['theme']);
   await page.getByRole('button', { name: /Switch to (dark|light) theme/ }).click();
-  const after = await page.evaluate(() => document.documentElement.dataset['theme']);
-  expect(after).not.toBe(before);
+  // the theme is applied by a signal effect after change detection, so wait for it instead of reading immediately
+  await expect(page.locator('html')).toHaveAttribute('data-theme', before === 'dark' ? 'light' : 'dark');
 });

@@ -73,6 +73,7 @@ codeatlas:
     cors-origins: ${CORS_ORIGINS:http://localhost:4200}
     rate-limit-per-minute: ${RATE_LIMIT_PER_MINUTE:120}
     demo-rate-limit-per-minute: ${DEMO_RATE_LIMIT_PER_MINUTE:30}
+    anonymous-rate-limit-per-minute: ${ANONYMOUS_RATE_LIMIT_PER_MINUTE:20}
     allowed-private-hosts: ${ALLOWED_PRIVATE_HOSTS:}
   demo:
     enabled: ${DEMO_ENABLED:true}
