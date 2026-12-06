@@ -1,0 +1,38 @@
+{
+  "family": "codeatlas-api",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "1024",
+  "memory": "2048",
+  "executionRoleArn": "arn:aws:iam::<account-id>:role/codeatlasTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::<account-id>:role/codeatlasTaskRole",
+  "containerDefinitions": [
+    {
+      "name": "api",
+      "image": "<account-id>.dkr.ecr.<region>.amazonaws.com/codeatlas-backend:latest",
+      "essential": true,
+      "portMappings": [{ "containerPort": 8080, "protocol": "tcp" }],
+      "environment": [
+        { "name": "DEMO_ENABLED", "value": "false" },
+        { "name": "REDIS_ENABLED", "value": "true" },
+        { "name": "AWS_REGION", "value": "<region>" }
+      ],
+      "secrets": [
+        { "name": "DATABASE_URL", "valueFrom": "arn:aws:secretsmanager:<region>:<account-id>:secret:codeatlas/db-url" },
+        { "name": "DATABASE_USERNAME", "valueFrom": "arn:aws:secretsmanager:<region>:<account-id>:secret:codeatlas/db-user" },
+        { "name": "DATABASE_PASSWORD", "valueFrom": "arn:aws:secretsmanager:<region>:<account-id>:secret:codeatlas/db-password" },
+        { "name": "JWT_SECRET", "valueFrom": "arn:aws:secretsmanager:<region>:<account-id>:secret:codeatlas/jwt" },
+        { "name": "ENCRYPTION_KEY", "valueFrom": "arn:aws:secretsmanager:<region>:<account-id>:secret:codeatlas/encryption-key" },
+        { "name": "REDIS_URL", "valueFrom": "arn:aws:secretsmanager:<region>:<account-id>:secret:codeatlas/redis-url" }
+      ],
+      "healthCheck": {
+        "command": ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health || exit 1"],
+        "interval": 30, "timeout": 5, "retries": 3, "startPeriod": 120
+      },
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": { "awslogs-group": "/ecs/codeatlas-api", "awslogs-region": "<region>", "awslogs-stream-prefix": "api" }
+      }
+    }
+  ]
+}
