@@ -1,0 +1,108 @@
+spring:
+  application:
+    name: codeatlas-backend
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/codeatlas}
+    username: ${DATABASE_USERNAME:codeatlas}
+    password: ${DATABASE_PASSWORD:codeatlas}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:5}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+  data:
+    redis:
+      url: ${REDIS_URL:redis://localhost:6379}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+  error:
+    include-message: never
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+  health:
+    redis:
+      enabled: ${REDIS_ENABLED:false}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    root: INFO
+    com.codeatlas: INFO
+  pattern:
+    console: "%d{ISO8601} %-5level [%X{traceId:-}] %logger{24} - %msg%n"
+
+codeatlas:
+  security:
+    jwt-secret: ${JWT_SECRET:}
+    encryption-key: ${ENCRYPTION_KEY:}
+    access-token-minutes: 30
+    refresh-token-hours: 12
+    cors-origins: ${CORS_ORIGINS:http://localhost:4200}
+    rate-limit-per-minute: ${RATE_LIMIT_PER_MINUTE:120}
+    demo-rate-limit-per-minute: ${DEMO_RATE_LIMIT_PER_MINUTE:30}
+    allowed-private-hosts: ${ALLOWED_PRIVATE_HOSTS:}
+  demo:
+    enabled: ${DEMO_ENABLED:true}
+    admin-email: ${ADMIN_EMAIL:admin@codeatlas.dev}
+    admin-password: ${ADMIN_PASSWORD:}
+    demo-email: ${DEMO_EMAIL:demo@codeatlas.dev}
+    demo-password: ${DEMO_PASSWORD:}
+    daily-agent-runs: ${DEMO_DAILY_AGENT_RUNS:40}
+    daily-llm-calls: ${DEMO_DAILY_LLM_CALLS:400}
+  providers:
+    gemini-api-key: ${GEMINI_API_KEY:}
+    gemini-chat-model: ${GEMINI_CHAT_MODEL:gemini-3.5-flash-lite}
+    gemini-embedding-model: ${GEMINI_EMBEDDING_MODEL:gemini-embedding-001}
+    openai-api-key: ${OPENAI_API_KEY:}
+    anthropic-api-key: ${ANTHROPIC_API_KEY:}
+    openrouter-api-key: ${OPENROUTER_API_KEY:}
+    ollama-base-url: ${OLLAMA_BASE_URL:}
+    aws-access-key-id: ${AWS_ACCESS_KEY_ID:}
+    aws-secret-access-key: ${AWS_SECRET_ACCESS_KEY:}
+    aws-region: ${AWS_REGION:us-east-1}
+    request-timeout-seconds: 60
+  integrations:
+    redis-enabled: ${REDIS_ENABLED:false}
+    kafka-enabled: ${KAFKA_ENABLED:false}
+    opensearch-url: ${OPENSEARCH_URL:}
+  agents:
+    max-steps: 12
+    max-tool-calls: 30
+    max-depth: 2
+    max-tokens: 60000
+    timeout-seconds: 300
+    approval-timeout-seconds: 900
+    max-concurrent-runs-per-tenant: 3
