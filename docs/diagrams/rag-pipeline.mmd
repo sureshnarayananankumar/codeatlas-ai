@@ -1,0 +1,14 @@
+flowchart LR
+  Q["Question"] --> PI{"Prompt-injection<br/>screen"}
+  PI -->|blocked| X["400 + security event"]
+  PI --> B["BM25<br/>(in-memory index / OpenSearch)"]
+  PI --> E["Query embedding<br/>(same embedder as documents)"]
+  E --> V["pgvector HNSW<br/>cosine search"]
+  B --> F["Reciprocal Rank Fusion<br/>k = 60"]
+  V --> F
+  F --> R["Reranker<br/>LLM listwise (prod) · cross-encoder (benchmark)"]
+  R --> C["Context compression<br/>query-relevant sentences"]
+  C --> P["Prompt with fenced,<br/>numbered sources"]
+  P --> L["Model gateway"]
+  L --> V2["Citation validation<br/>strip invalid [n]"]
+  V2 --> A["Answer + citations<br/>+ stage timings"]

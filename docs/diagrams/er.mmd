@@ -1,0 +1,62 @@
+erDiagram
+  ORGANIZATIONS ||--o{ USERS : has
+  ORGANIZATIONS ||--o{ DOCUMENTS : owns
+  ORGANIZATIONS ||--o{ PROVIDER_CONFIGS : configures
+  ORGANIZATIONS ||--o{ CODE_REPOSITORIES : indexes
+  ORGANIZATIONS ||--o| GITHUB_CONNECTIONS : connects
+  ORGANIZATIONS ||--o{ MCP_SERVERS : registers
+  USERS ||--o{ API_TOKENS : issues
+  USERS ||--o{ CONVERSATIONS : starts
+  CONVERSATIONS ||--o{ MESSAGES : contains
+  DOCUMENTS ||--o{ DOCUMENT_CHUNKS : "split into"
+  CODE_REPOSITORIES ||--o{ DOCUMENTS : "files as"
+  AGENT_RUNS ||--o{ AGENT_RUN_EVENTS : traces
+  AGENT_RUNS ||--o{ APPROVALS : requests
+  ORGANIZATIONS { uuid id PK
+    string slug
+    bigint monthly_token_budget
+    bool demo }
+  USERS { uuid id PK
+    uuid tenant_id FK
+    string email
+    string role
+    string password_hash }
+  API_TOKENS { uuid id PK
+    string token_hash
+    timestamptz expires_at }
+  PROVIDER_CONFIGS { uuid id PK
+    string provider
+    text api_key_cipher
+    int priority }
+  DOCUMENTS { uuid id PK
+    string kind
+    string collection
+    string sha256
+    string status }
+  DOCUMENT_CHUNKS { string id PK
+    text content
+    vector embedding
+    tsvector tsv
+    string embedder }
+  AGENT_RUNS { uuid id PK
+    string workflow
+    string status
+    bigint total_tokens
+    string idempotency_key }
+  AGENT_RUN_EVENTS { bigint id PK
+    bigint seq
+    string type
+    string tool }
+  APPROVALS { uuid id PK
+    string action
+    string status
+    string decided_by }
+  MODEL_USAGE { uuid id PK
+    string provider
+    bigint input_tokens
+    numeric cost_usd
+    bool success }
+  AUDIT_LOGS { bigint id PK
+    string actor
+    string action
+    string outcome }

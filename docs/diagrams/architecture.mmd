@@ -1,0 +1,38 @@
+flowchart LR
+  subgraph Clients
+    UI["Angular 22 SPA<br/>(GitHub Pages)"]
+    CLI["codeatlas CLI"]
+    MCPC["MCP clients<br/>(Claude Desktop, IDEs)"]
+  end
+  MCPS["CodeAtlas MCP server<br/>STDIO / Streamable HTTP"]
+  subgraph API["Spring Boot 4.2 API (Render, Docker)"]
+    SEC["Security filter chain<br/>JWT · API tokens · RBAC · rate limit"]
+    GW["Model gateway<br/>routing · retry · fallback · cost"]
+    RAG["RAG engine<br/>BM25 + pgvector + RRF + rerank"]
+    AG["Agent runtime<br/>supervisor · 7 agents · approvals"]
+    CODE["Code intelligence<br/>GitHub · scanner · symbols"]
+    GOV["Governance<br/>audit · security events · budgets"]
+    EVAL["Evaluation<br/>live metrics · LLM judge"]
+  end
+  ENG[["ai-engine (pure Java)<br/>retrieval · metrics · agents · guardrails"]]
+  PG[("PostgreSQL + pgvector<br/>(Neon)")]
+  REDIS[("Redis<br/>optional")]
+  KAFKA[("Kafka<br/>optional")]
+  OS[("OpenSearch<br/>optional")]
+  LLM["Gemini · OpenAI · Claude<br/>OpenRouter · Bedrock · Ollama"]
+  GH["GitHub REST API"]
+  UI -->|REST + SSE| SEC
+  CLI -->|REST + ca_ token| SEC
+  MCPC --> MCPS -->|REST + ca_ token| SEC
+  SEC --> GW & RAG & AG & CODE & GOV & EVAL
+  RAG --> ENG
+  AG --> ENG
+  CODE --> ENG
+  AG --> RAG & CODE & GW
+  RAG --> GW
+  GW --> LLM
+  CODE --> GH
+  API --> PG
+  SEC -.-> REDIS
+  AG -.-> KAFKA
+  RAG -.-> OS

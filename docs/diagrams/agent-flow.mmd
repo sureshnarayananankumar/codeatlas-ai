@@ -1,0 +1,23 @@
+sequenceDiagram
+  autonumber
+  actor U as User
+  participant API as Agent API
+  participant S as Supervisor
+  participant T as Issue Triage agent
+  participant K as RAG Knowledge agent
+  participant G as Model gateway
+  participant H as Human approver
+  U->>API: POST /api/agents/runs (Idempotency-Key)
+  API->>S: plan from template (validated, bounded)
+  S->>T: step 1 · classify issue
+  T->>G: JSON tool-calling loop
+  T->>T: fetch_issue · classify_issue (allow-listed)
+  S->>S: verify output
+  S->>K: step 2 · find relevant docs
+  K->>K: search_documentation (hybrid + rerank)
+  S->>T: step 3 · draft and post comment
+  T->>API: post_issue_comment (side effect)
+  API-->>H: APPROVAL_REQUESTED (SSE)
+  H->>API: approve / reject
+  API-->>T: decision
+  S-->>U: RUN_COMPLETED + summary (live trace over SSE)
