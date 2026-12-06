@@ -1,0 +1,58 @@
+name: RAG benchmark
+
+# Reproducible retrieval benchmark on the synthetic dataset in tests/benchmarks/dataset.
+# Embeddings: sentence-transformers/all-MiniLM-L6-v2; reranker: cross-encoder/ms-marco-MiniLM-L-6-v2.
+# Retrieval, fusion and metrics run in the production Java code (ai-engine).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tests/benchmarks/dataset/**'
+      - 'ai-engine/src/main/**'
+      - 'ai-engine/scripts/**'
+
+permissions:
+  contents: write
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: ai-engine/scripts/requirements.txt
+      - name: Build ai-engine
+        run: mvn -B -ntp -pl ai-engine -DskipTests package
+      - name: Prepare chunks
+        run: java -cp ai-engine/target/ai-engine-1.0.0.jar com.codeatlas.engine.eval.BenchmarkRunner prepare tests/benchmarks/dataset work
+      - name: Compute embeddings and cross-encoder scores
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install -r ai-engine/scripts/requirements.txt
+          python ai-engine/scripts/embed.py work tests/benchmarks/dataset/queries.json
+      - name: Run benchmark
+        run: java -cp ai-engine/target/ai-engine-1.0.0.jar com.codeatlas.engine.eval.BenchmarkRunner run tests/benchmarks/dataset work out
+      - name: Publish summary
+        run: cat out/results.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results
+          path: out/
+      - name: Commit results
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cp out/results.json tests/benchmarks/results/retrieval-results.json
+          cp out/results.md tests/benchmarks/results/retrieval-results.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/benchmarks/results
+          git diff --cached --quiet || (git commit -m "chore(benchmark): publish retrieval benchmark results [skip ci]" && git push)
