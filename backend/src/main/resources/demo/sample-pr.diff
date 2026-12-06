@@ -1,0 +1,42 @@
+diff --git a/src/main/java/com/orbit/nimbus/release/ReleaseController.java b/src/main/java/com/orbit/nimbus/release/ReleaseController.java
+index 3f2a1c9..8b7d4e0 100644
+--- a/src/main/java/com/orbit/nimbus/release/ReleaseController.java
++++ b/src/main/java/com/orbit/nimbus/release/ReleaseController.java
+@@ -18,10 +18,24 @@ public class ReleaseController {
+     private final ReleaseService releases;
++    private final JdbcTemplate jdbc;
+ 
+-    public ReleaseController(ReleaseService releases) {
++    public ReleaseController(ReleaseService releases, JdbcTemplate jdbc) {
+         this.releases = releases;
++        this.jdbc = jdbc;
+     }
+ 
++    @GetMapping("/releases/by-tag")
++    public List<Map<String, Object>> byTag(@RequestParam String tag) {
++        // quick lookup for the rollback-to-tag feature (#4)
++        String sql = "select * from releases where tag = '" + tag + "'";
++        return jdbc.queryForList(sql);
++    }
++
++    @PostMapping("/releases/{id}/rollback")
++    public Release rollbackTo(@PathVariable long id, @RequestHeader("Authorization") String auth) {
++        log.info("Rollback requested with token {}", auth);
++        return releases.rollbackTo(id);
++    }
+ }
+diff --git a/src/main/java/com/orbit/nimbus/release/ReleaseService.java b/src/main/java/com/orbit/nimbus/release/ReleaseService.java
+index 77c0e11..a0b9f2d 100644
+--- a/src/main/java/com/orbit/nimbus/release/ReleaseService.java
++++ b/src/main/java/com/orbit/nimbus/release/ReleaseService.java
+@@ -40,6 +40,13 @@ public class ReleaseService {
++    public Release rollbackTo(long id) {
++        Release target = repository.findById(id).orElse(null);
++        traffic.pointTo(target.getImage());
++        return target;
++    }
++
+     public Release findPrevious(String service) {
+         List<Release> promoted = repository.findPromoted(service);
+         return promoted.get(promoted.size() - 2);
+     }

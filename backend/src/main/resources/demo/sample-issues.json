@@ -1,0 +1,50 @@
+[
+  {
+    "number": 1,
+    "title": "Rollback command fails with 500 when previous image is missing",
+    "labels": "",
+    "body": "Running `nimbus rollback --service billing --to previous` returns HTTP 500 and a stack trace (NullPointerException in ReleaseService.findPrevious). Happens for services that have only one promoted release. Expected a clear error message."
+  },
+  {
+    "number": 2,
+    "title": "Release console search is slow for large tenants",
+    "labels": "",
+    "body": "Searching releases in the console takes more than 8 seconds for tenants with over 20,000 releases. The query seems to scan the whole table. CPU on the database spikes while searching."
+  },
+  {
+    "number": 3,
+    "title": "SQL injection risk in release search endpoint",
+    "labels": "",
+    "body": "The /releases/search endpoint builds SQL by concatenating the `q` parameter into the query string. A crafted value like `x' OR '1'='1` returns every tenant's releases. This looks like a vulnerability and data leak across tenants."
+  },
+  {
+    "number": 4,
+    "title": "Add support for rolling back to a specific release tag",
+    "labels": "",
+    "body": "It would be nice to roll back to a named tag instead of only `previous`. Feature request: allow `--to v1.4.2`."
+  },
+  {
+    "number": 5,
+    "title": "Rollback returns 500 error for single-release services",
+    "labels": "",
+    "body": "Same as before? `nimbus rollback` crashes with a 500 error and NullPointerException when a service has only one release. Blocks our on-call runbook."
+  },
+  {
+    "number": 6,
+    "title": "Docs: webhook signature example uses the wrong header name",
+    "labels": "",
+    "body": "The documentation example verifies `X-Signature` but deliveries use `X-Nimbus-Signature`. Typo in the docs page for webhooks."
+  },
+  {
+    "number": 7,
+    "title": "How do I rotate the database password without downtime?",
+    "labels": "",
+    "body": "Question: is it possible to rotate the database credentials used by the release service without restarting all pods? How to do this safely?"
+  },
+  {
+    "number": 8,
+    "title": "API token appears in application logs",
+    "labels": "",
+    "body": "When a deployment fails, the release service logs the full request including the Authorization header, so API tokens are exposed in logs. Security issue: token exposure."
+  }
+]
