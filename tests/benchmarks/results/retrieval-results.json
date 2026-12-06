@@ -1,0 +1,2112 @@
+{
+  "generatedAt": "2026-12-06T07:13:00.212155257Z",
+  "dataset": {
+    "queries": 46,
+    "chunks": 31,
+    "source": "synthetic (tests/benchmarks/dataset), hand-labelled relevance",
+    "documents": 30
+  },
+  "config": {
+    "candidatePool": 20,
+    "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "k": 5,
+    "chunkOverlap": 24,
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "chunkTokens": 160,
+    "rrfK": 60,
+    "latencyNote": "In-process retrieval latency over 5 repeats/query after warm-up; excludes model inference, which is reported separately."
+  },
+  "modelInference": {
+    "embedding": {
+      "queryEmbeddingP50Ms": 9.752,
+      "queryEmbeddingP95Ms": 10.996,
+      "hardware": "x86_64 / Linux / python 3.12.16"
+    },
+    "rerank": {
+      "rerankInferenceP50MsPerQuery": 425.363,
+      "rerankInferenceP95MsPerQuery": 455.611
+    }
+  },
+  "results": [
+    {
+      "strategy": "BM25",
+      "recall@5": 0.8696,
+      "precision@5": 0.2087,
+      "mrr": 0.8095,
+      "ndcg@10": 0.8415,
+      "p50LatencyMs": 0.025,
+      "p95LatencyMs": 0.047,
+      "avgContextTokensTop5": 444.1,
+      "avgCompressedTokensTop5": 237.2,
+      "recall@5ByQueryType": {
+        "keyword": 1.0,
+        "paraphrase": 0.75,
+        "multi-doc": 1.0
+      }
+    },
+    {
+      "strategy": "VECTOR",
+      "recall@5": 0.9783,
+      "precision@5": 0.2348,
+      "mrr": 0.9212,
+      "ndcg@10": 0.9372,
+      "p50LatencyMs": 0.023,
+      "p95LatencyMs": 0.03,
+      "avgContextTokensTop5": 482.9,
+      "avgCompressedTokensTop5": 210.5,
+      "recall@5ByQueryType": {
+        "keyword": 1.0,
+        "paraphrase": 0.9583,
+        "multi-doc": 1.0
+      }
+    },
+    {
+      "strategy": "HYBRID",
+      "recall@5": 1.0,
+      "precision@5": 0.2391,
+      "mrr": 0.8986,
+      "ndcg@10": 0.9227,
+      "p50LatencyMs": 0.062,
+      "p95LatencyMs": 0.092,
+      "avgContextTokensTop5": 490.8,
+      "avgCompressedTokensTop5": 241.7,
+      "recall@5ByQueryType": {
+        "keyword": 1.0,
+        "paraphrase": 1.0,
+        "multi-doc": 1.0
+      }
+    },
+    {
+      "strategy": "HYBRID_RERANK",
+      "recall@5": 0.9457,
+      "precision@5": 0.2261,
+      "mrr": 0.9046,
+      "ndcg@10": 0.9208,
+      "p50LatencyMs": 0.084,
+      "p95LatencyMs": 0.114,
+      "avgContextTokensTop5": 490.2,
+      "avgCompressedTokensTop5": 231.7,
+      "recall@5ByQueryType": {
+        "keyword": 1.0,
+        "paraphrase": 0.8958,
+        "multi-doc": 1.0
+      }
+    }
+  ],
+  "answerQuality": {
+    "status": "not measured by this offline job",
+    "reason": "Answer relevancy, faithfulness and citation precision/recall need an LLM. They are measured by the backend evaluation endpoint (POST /api/eval/runs) against the configured provider."
+  },
+  "perQuery": {
+    "BM25": [
+      {
+        "query": "q01",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-01",
+          "dev-02",
+          "ops-07",
+          "ai-01",
+          "ops-01"
+        ]
+      },
+      {
+        "query": "q02",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-02",
+          "ops-01",
+          "dev-04"
+        ]
+      },
+      {
+        "query": "q03",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-04",
+          "ops-01",
+          "dev-03",
+          "dev-01",
+          "ops-02"
+        ]
+      },
+      {
+        "query": "q04",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-03"
+        ]
+      },
+      {
+        "query": "q05",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-03",
+          "sec-01",
+          "sec-02",
+          "sec-05",
+          "dev-04"
+        ]
+      },
+      {
+        "query": "q06",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-02",
+          "ai-03",
+          "ai-01"
+        ]
+      },
+      {
+        "query": "q07",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-04",
+          "ops-05",
+          "dev-02",
+          "sec-05",
+          "dev-04"
+        ]
+      },
+      {
+        "query": "q08",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-01",
+          "ops-02",
+          "ops-01"
+        ]
+      },
+      {
+        "query": "q09",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-01",
+          "org-01",
+          "sec-02",
+          "org-03",
+          "data-02"
+        ]
+      },
+      {
+        "query": "q10",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-03",
+          "dev-05",
+          "ops-06",
+          "ops-07",
+          "ops-01"
+        ]
+      },
+      {
+        "query": "q11",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-05",
+          "dev-07"
+        ]
+      },
+      {
+        "query": "q12",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-03",
+          "ops-06",
+          "ai-04",
+          "dev-04"
+        ]
+      },
+      {
+        "query": "q13",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-07",
+          "ai-03",
+          "ops-06",
+          "sec-04",
+          "dev-01"
+        ]
+      },
+      {
+        "query": "q14",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-02",
+          "ai-02",
+          "ops-01",
+          "ops-02",
+          "ops-04"
+        ]
+      },
+      {
+        "query": "q15",
+        "recall@5": 0.0,
+        "top5Docs": [
+          "ops-01",
+          "dev-04"
+        ]
+      },
+      {
+        "query": "q16",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-02",
+          "sec-01",
+          "data-04",
+          "ai-02",
+          "dev-03"
+        ]
+      },
+      {
+        "query": "q17",
+        "recall@5": 0.0,
+        "top5Docs": [
+          "dev-05",
+          "dev-01",
+          "dev-07",
+          "org-02",
+          "sec-03"
+        ]
+      },
+      {
+        "query": "q18",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-01",
+          "org-01",
+          "ops-01",
+          "ai-02",
+          "dev-06"
+        ]
+      },
+      {
+        "query": "q19",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-03",
+          "ai-04",
+          "data-04",
+          "data-02",
+          "ai-01"
+        ]
+      },
+      {
+        "query": "q20",
+        "recall@5": 0.0,
+        "top5Docs": [
+          "dev-05",
+          "sec-05",
+          "ai-04",
+          "ops-05",
+          "dev-01"
+        ]
+      },
+      {
+        "query": "q21",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-03",
+          "ai-04",
+          "data-03",
+          "dev-04",
+          "ai-01"
+        ]
+      },
+      {
+        "query": "q22",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ai-03",
+          "ops-05",
+          "data-04",
+          "sec-05"
+        ]
+      },
+      {
+        "query": "q23",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ai-04",
+          "dev-01",
+          "dev-06",
+          "sec-02"
+        ]
+      },
+      {
+        "query": "q24",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-06",
+          "ops-06",
+          "ops-01",
+          "ops-07",
+          "ops-04"
+        ]
+      },
+      {
+        "query": "q25",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-01",
+          "ops-02",
+          "ops-01",
+          "data-03",
+          "ai-02"
+        ]
+      },
+      {
+        "query": "q26",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-04",
+          "sec-01",
+          "data-02",
+          "ops-06",
+          "ai-04"
+        ]
+      },
+      {
+        "query": "q27",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-04",
+          "ops-05",
+          "ai-01",
+          "sec-05",
+          "ai-03"
+        ]
+      },
+      {
+        "query": "q28",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-05",
+          "data-03",
+          "ops-05",
+          "ai-03",
+          "ai-02"
+        ]
+      },
+      {
+        "query": "q29",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "org-01",
+          "data-01",
+          "dev-06",
+          "ops-01",
+          "sec-01"
+        ]
+      },
+      {
+        "query": "q30",
+        "recall@5": 0.0,
+        "top5Docs": [
+          "data-03",
+          "ops-05",
+          "ops-02",
+          "org-01",
+          "sec-04"
+        ]
+      },
+      {
+        "query": "q31",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-06",
+          "ops-01",
+          "sec-04",
+          "ops-03",
+          "sec-03"
+        ]
+      },
+      {
+        "query": "q32",
+        "recall@5": 0.0,
+        "top5Docs": [
+          "ops-04",
+          "org-01",
+          "sec-04",
+          "dev-01",
+          "dev-02"
+        ]
+      },
+      {
+        "query": "q33",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-06",
+          "ai-02",
+          "dev-04",
+          "data-04",
+          "org-01"
+        ]
+      },
+      {
+        "query": "q34",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-07",
+          "ai-01",
+          "dev-02",
+          "ops-01",
+          "org-03"
+        ]
+      },
+      {
+        "query": "q35",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-04",
+          "ops-05",
+          "ai-04",
+          "dev-03",
+          "ai-01"
+        ]
+      },
+      {
+        "query": "q36",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-01",
+          "ops-01",
+          "dev-04",
+          "sec-03",
+          "sec-02"
+        ]
+      },
+      {
+        "query": "q37",
+        "recall@5": 0.0,
+        "top5Docs": [
+          "ai-01",
+          "data-03",
+          "sec-05",
+          "ai-04",
+          "ops-04"
+        ]
+      },
+      {
+        "query": "q38",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-07",
+          "ops-06",
+          "sec-01",
+          "ops-01"
+        ]
+      },
+      {
+        "query": "q39",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-05",
+          "ai-04",
+          "dev-06",
+          "ai-03",
+          "dev-02"
+        ]
+      },
+      {
+        "query": "q40",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-03",
+          "ai-02",
+          "dev-05",
+          "org-03",
+          "ai-03"
+        ]
+      },
+      {
+        "query": "q41",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-02",
+          "ops-01",
+          "data-02",
+          "ops-04",
+          "ai-02"
+        ]
+      },
+      {
+        "query": "q42",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-01",
+          "sec-02",
+          "data-03"
+        ]
+      },
+      {
+        "query": "q43",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ai-01",
+          "data-04",
+          "sec-03",
+          "ops-04",
+          "sec-05"
+        ]
+      },
+      {
+        "query": "q44",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-05",
+          "ops-04",
+          "sec-01",
+          "dev-04",
+          "sec-02"
+        ]
+      },
+      {
+        "query": "q45",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ai-02",
+          "data-01",
+          "ops-05",
+          "data-02",
+          "ops-04"
+        ]
+      },
+      {
+        "query": "q46",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-06",
+          "dev-07",
+          "sec-02",
+          "ops-01",
+          "ai-02"
+        ]
+      }
+    ],
+    "VECTOR": [
+      {
+        "query": "q01",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-01",
+          "dev-03",
+          "dev-02",
+          "ops-01",
+          "ops-07"
+        ]
+      },
+      {
+        "query": "q02",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-02",
+          "ops-01",
+          "dev-04",
+          "data-01",
+          "data-02"
+        ]
+      },
+      {
+        "query": "q03",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-01",
+          "ops-02",
+          "dev-03",
+          "dev-04",
+          "sec-02"
+        ]
+      },
+      {
+        "query": "q04",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-03",
+          "sec-02",
+          "ops-07",
+          "ai-02",
+          "ops-04"
+        ]
+      },
+      {
+        "query": "q05",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-03",
+          "sec-02",
+          "sec-05",
+          "dev-04",
+          "sec-01"
+        ]
+      },
+      {
+        "query": "q06",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-02",
+          "data-03",
+          "ops-02",
+          "ai-02",
+          "ops-04"
+        ]
+      },
+      {
+        "query": "q07",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-04",
+          "ops-05",
+          "ops-01",
+          "sec-05",
+          "dev-03"
+        ]
+      },
+      {
+        "query": "q08",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-01",
+          "org-02",
+          "ops-02",
+          "ai-03",
+          "org-01"
+        ]
+      },
+      {
+        "query": "q09",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-01",
+          "sec-02",
+          "sec-03",
+          "data-02",
+          "dev-01"
+        ]
+      },
+      {
+        "query": "q10",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-03",
+          "data-04",
+          "sec-03",
+          "dev-01",
+          "sec-02"
+        ]
+      },
+      {
+        "query": "q11",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-05",
+          "ops-07",
+          "ops-01",
+          "dev-07",
+          "data-01"
+        ]
+      },
+      {
+        "query": "q12",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-03",
+          "ops-06",
+          "dev-04",
+          "ops-04",
+          "dev-01"
+        ]
+      },
+      {
+        "query": "q13",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-07",
+          "ops-01",
+          "dev-01",
+          "ai-03",
+          "ops-02"
+        ]
+      },
+      {
+        "query": "q14",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-02",
+          "ops-04",
+          "ops-01",
+          "ops-05",
+          "dev-03"
+        ]
+      },
+      {
+        "query": "q15",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-02",
+          "ops-01",
+          "data-01",
+          "dev-04",
+          "ops-05"
+        ]
+      },
+      {
+        "query": "q16",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-02",
+          "sec-01",
+          "sec-03",
+          "data-04",
+          "dev-01"
+        ]
+      },
+      {
+        "query": "q17",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-02",
+          "sec-01",
+          "dev-04",
+          "ops-02",
+          "data-04"
+        ]
+      },
+      {
+        "query": "q18",
+        "recall@5": 0.0,
+        "top5Docs": [
+          "ops-02",
+          "data-04",
+          "org-01",
+          "sec-03",
+          "ops-03"
+        ]
+      },
+      {
+        "query": "q19",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-04",
+          "sec-03",
+          "ops-05",
+          "ops-04",
+          "data-02"
+        ]
+      },
+      {
+        "query": "q20",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-04",
+          "dev-05",
+          "org-01",
+          "ops-01",
+          "sec-01"
+        ]
+      },
+      {
+        "query": "q21",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-04",
+          "dev-03",
+          "ops-02",
+          "sec-02",
+          "ops-04"
+        ]
+      },
+      {
+        "query": "q22",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ai-03",
+          "ai-04",
+          "data-04",
+          "dev-01",
+          "ops-07"
+        ]
+      },
+      {
+        "query": "q23",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ai-04",
+          "ai-03",
+          "sec-05",
+          "org-03",
+          "dev-01"
+        ]
+      },
+      {
+        "query": "q24",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-04",
+          "ops-06",
+          "ops-05",
+          "org-03",
+          "dev-01"
+        ]
+      },
+      {
+        "query": "q25",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-01",
+          "ops-02",
+          "ops-01",
+          "dev-06",
+          "org-01"
+        ]
+      },
+      {
+        "query": "q26",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-04",
+          "data-02",
+          "ops-06",
+          "ops-05",
+          "sec-01"
+        ]
+      },
+      {
+        "query": "q27",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ai-01",
+          "ops-02",
+          "ops-04",
+          "ops-05",
+          "org-01"
+        ]
+      },
+      {
+        "query": "q28",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-05",
+          "sec-01",
+          "data-04",
+          "ai-04",
+          "ai-02"
+        ]
+      },
+      {
+        "query": "q29",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "org-01",
+          "sec-04",
+          "dev-05",
+          "ops-01",
+          "org-03"
+        ]
+      },
+      {
+        "query": "q30",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ai-02",
+          "data-03",
+          "dev-07",
+          "dev-06",
+          "ops-06"
+        ]
+      },
+      {
+        "query": "q31",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-06",
+          "ops-04",
+          "sec-05",
+          "ops-03",
+          "sec-03"
+        ]
+      },
+      {
+        "query": "q32",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-04",
+          "ops-05",
+          "dev-03",
+          "ops-02",
+          "ops-01"
+        ]
+      },
+      {
+        "query": "q33",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-06",
+          "data-01",
+          "ops-05",
+          "dev-01",
+          "ops-04"
+        ]
+      },
+      {
+        "query": "q34",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-07",
+          "dev-06",
+          "dev-03",
+          "ops-02",
+          "ai-01"
+        ]
+      },
+      {
+        "query": "q35",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-04",
+          "ops-04",
+          "ops-06",
+          "ai-01",
+          "ops-05"
+        ]
+      },
+      {
+        "query": "q36",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-03",
+          "sec-02",
+          "data-04",
+          "data-02",
+          "sec-01"
+        ]
+      },
+      {
+        "query": "q37",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ai-01",
+          "ai-03",
+          "dev-01",
+          "sec-05",
+          "org-02"
+        ]
+      },
+      {
+        "query": "q38",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-07",
+          "ops-01",
+          "dev-01",
+          "sec-01",
+          "ai-04"
+        ]
+      },
+      {
+        "query": "q39",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-05",
+          "ai-04",
+          "ai-03",
+          "dev-06",
+          "dev-01"
+        ]
+      },
+      {
+        "query": "q40",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-03",
+          "ai-02",
+          "ai-03",
+          "dev-02",
+          "sec-05"
+        ]
+      },
+      {
+        "query": "q41",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-02",
+          "ops-01",
+          "data-02",
+          "data-01",
+          "data-04"
+        ]
+      },
+      {
+        "query": "q42",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-01",
+          "sec-02",
+          "data-04",
+          "sec-03",
+          "data-02"
+        ]
+      },
+      {
+        "query": "q43",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ai-01",
+          "sec-03",
+          "data-04",
+          "sec-05",
+          "ops-06"
+        ]
+      },
+      {
+        "query": "q44",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-05",
+          "ops-04",
+          "data-02",
+          "dev-03",
+          "ops-06"
+        ]
+      },
+      {
+        "query": "q45",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-01",
+          "sec-05",
+          "data-02",
+          "sec-01",
+          "data-04"
+        ]
+      },
+      {
+        "query": "q46",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-06",
+          "dev-07",
+          "sec-05",
+          "ops-06",
+          "ai-01"
+        ]
+      }
+    ],
+    "HYBRID": [
+      {
+        "query": "q01",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-01",
+          "dev-02",
+          "ops-07",
+          "dev-03",
+          "ops-01"
+        ]
+      },
+      {
+        "query": "q02",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-02",
+          "ops-01",
+          "dev-04",
+          "data-01",
+          "data-02"
+        ]
+      },
+      {
+        "query": "q03",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-01",
+          "dev-04",
+          "dev-03",
+          "ops-02",
+          "dev-01"
+        ]
+      },
+      {
+        "query": "q04",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-03",
+          "sec-02",
+          "ops-07",
+          "ai-02",
+          "ops-04"
+        ]
+      },
+      {
+        "query": "q05",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-03",
+          "sec-02",
+          "sec-01",
+          "sec-05",
+          "dev-04"
+        ]
+      },
+      {
+        "query": "q06",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-02",
+          "ai-03",
+          "ai-01",
+          "data-03",
+          "ops-02"
+        ]
+      },
+      {
+        "query": "q07",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-04",
+          "ops-05",
+          "sec-05",
+          "dev-04",
+          "dev-02"
+        ]
+      },
+      {
+        "query": "q08",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-01",
+          "ops-02",
+          "ops-01",
+          "org-02",
+          "ai-03"
+        ]
+      },
+      {
+        "query": "q09",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-01",
+          "sec-02",
+          "data-02",
+          "sec-03",
+          "org-03"
+        ]
+      },
+      {
+        "query": "q10",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-03",
+          "ops-06",
+          "sec-03",
+          "dev-01",
+          "ops-01"
+        ]
+      },
+      {
+        "query": "q11",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-05",
+          "dev-07",
+          "ops-07",
+          "ops-01",
+          "data-01"
+        ]
+      },
+      {
+        "query": "q12",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-03",
+          "ops-06",
+          "dev-04",
+          "ai-04",
+          "ops-04"
+        ]
+      },
+      {
+        "query": "q13",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-07",
+          "ai-03",
+          "dev-01",
+          "ops-01",
+          "ops-02"
+        ]
+      },
+      {
+        "query": "q14",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-02",
+          "ops-01",
+          "ops-04",
+          "ops-05",
+          "ops-02"
+        ]
+      },
+      {
+        "query": "q15",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-01",
+          "dev-04",
+          "ops-02",
+          "data-01",
+          "ops-05"
+        ]
+      },
+      {
+        "query": "q16",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-02",
+          "sec-01",
+          "data-04",
+          "data-01",
+          "org-01"
+        ]
+      },
+      {
+        "query": "q17",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-01",
+          "dev-01",
+          "sec-02",
+          "dev-05",
+          "sec-03"
+        ]
+      },
+      {
+        "query": "q18",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "org-01",
+          "ops-02",
+          "ops-01",
+          "data-02",
+          "data-01"
+        ]
+      },
+      {
+        "query": "q19",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-03",
+          "data-04",
+          "data-02",
+          "ops-05",
+          "ops-04"
+        ]
+      },
+      {
+        "query": "q20",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-05",
+          "sec-04",
+          "ai-04",
+          "org-01",
+          "sec-05"
+        ]
+      },
+      {
+        "query": "q21",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-03",
+          "dev-04",
+          "ai-04",
+          "ai-01",
+          "data-03"
+        ]
+      },
+      {
+        "query": "q22",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ai-03",
+          "data-04",
+          "sec-05",
+          "ai-04",
+          "ops-05"
+        ]
+      },
+      {
+        "query": "q23",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ai-04",
+          "dev-01",
+          "sec-02",
+          "dev-06",
+          "ai-03"
+        ]
+      },
+      {
+        "query": "q24",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-06",
+          "ops-04",
+          "dev-06",
+          "data-04",
+          "ops-01"
+        ]
+      },
+      {
+        "query": "q25",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-01",
+          "ops-02",
+          "ops-01",
+          "dev-06",
+          "org-01"
+        ]
+      },
+      {
+        "query": "q26",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-04",
+          "data-02",
+          "sec-01",
+          "ops-06",
+          "ai-04"
+        ]
+      },
+      {
+        "query": "q27",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ai-01",
+          "ops-04",
+          "ops-05",
+          "ai-03",
+          "ops-02"
+        ]
+      },
+      {
+        "query": "q28",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-05",
+          "ai-02",
+          "ops-05",
+          "ai-03",
+          "data-03"
+        ]
+      },
+      {
+        "query": "q29",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "org-01",
+          "sec-04",
+          "ops-01",
+          "dev-06",
+          "ops-05"
+        ]
+      },
+      {
+        "query": "q30",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-03",
+          "ai-02",
+          "ops-02",
+          "ops-05",
+          "data-01"
+        ]
+      },
+      {
+        "query": "q31",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-06",
+          "ops-03",
+          "sec-03",
+          "sec-04",
+          "ops-01"
+        ]
+      },
+      {
+        "query": "q32",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-04",
+          "dev-01",
+          "ops-05",
+          "org-01",
+          "dev-03"
+        ]
+      },
+      {
+        "query": "q33",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-06",
+          "data-01",
+          "org-01",
+          "data-04",
+          "ai-02"
+        ]
+      },
+      {
+        "query": "q34",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-07",
+          "ai-01",
+          "dev-06",
+          "dev-04",
+          "data-02"
+        ]
+      },
+      {
+        "query": "q35",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-04",
+          "ops-05",
+          "ai-01",
+          "dev-03",
+          "ai-04"
+        ]
+      },
+      {
+        "query": "q36",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-03",
+          "sec-01",
+          "sec-02",
+          "data-04",
+          "dev-04"
+        ]
+      },
+      {
+        "query": "q37",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ai-01",
+          "sec-05",
+          "ai-03",
+          "ai-04",
+          "data-03"
+        ]
+      },
+      {
+        "query": "q38",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-07",
+          "ops-01",
+          "sec-01",
+          "ops-06",
+          "dev-01"
+        ]
+      },
+      {
+        "query": "q39",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-05",
+          "ai-04",
+          "ai-03",
+          "dev-06",
+          "ops-06"
+        ]
+      },
+      {
+        "query": "q40",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-03",
+          "ai-02",
+          "ai-03",
+          "org-03",
+          "sec-02"
+        ]
+      },
+      {
+        "query": "q41",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-02",
+          "ops-01",
+          "data-02",
+          "data-01",
+          "ops-04"
+        ]
+      },
+      {
+        "query": "q42",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-01",
+          "sec-02",
+          "data-03",
+          "data-04",
+          "sec-03"
+        ]
+      },
+      {
+        "query": "q43",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ai-01",
+          "data-04",
+          "sec-03",
+          "sec-05",
+          "ops-04"
+        ]
+      },
+      {
+        "query": "q44",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-05",
+          "ops-04",
+          "dev-04",
+          "sec-02",
+          "sec-01"
+        ]
+      },
+      {
+        "query": "q45",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-01",
+          "data-02",
+          "sec-05",
+          "ops-05",
+          "sec-04"
+        ]
+      },
+      {
+        "query": "q46",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-06",
+          "dev-07",
+          "sec-05",
+          "ops-01",
+          "ai-01"
+        ]
+      }
+    ],
+    "HYBRID_RERANK": [
+      {
+        "query": "q01",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-01",
+          "dev-02",
+          "ops-07",
+          "ops-01",
+          "dev-03"
+        ]
+      },
+      {
+        "query": "q02",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-02",
+          "ops-01",
+          "dev-04",
+          "data-01",
+          "ops-04"
+        ]
+      },
+      {
+        "query": "q03",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-04",
+          "ops-01",
+          "ops-02",
+          "sec-03",
+          "dev-03"
+        ]
+      },
+      {
+        "query": "q04",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-03",
+          "ops-01",
+          "sec-01",
+          "dev-03",
+          "ops-04"
+        ]
+      },
+      {
+        "query": "q05",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-03",
+          "data-03",
+          "dev-04",
+          "dev-01",
+          "ops-05"
+        ]
+      },
+      {
+        "query": "q06",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-02",
+          "data-03",
+          "ai-02",
+          "ai-04",
+          "ops-04"
+        ]
+      },
+      {
+        "query": "q07",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-04",
+          "ops-05",
+          "sec-02",
+          "dev-04",
+          "data-02"
+        ]
+      },
+      {
+        "query": "q08",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-01",
+          "ops-01",
+          "ops-02",
+          "org-02",
+          "ai-01"
+        ]
+      },
+      {
+        "query": "q09",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-01",
+          "sec-02",
+          "sec-03",
+          "org-01",
+          "data-02"
+        ]
+      },
+      {
+        "query": "q10",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-03",
+          "ops-06",
+          "sec-03",
+          "sec-02",
+          "ops-01"
+        ]
+      },
+      {
+        "query": "q11",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-05",
+          "dev-07",
+          "ops-01",
+          "sec-04",
+          "ops-07"
+        ]
+      },
+      {
+        "query": "q12",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-03",
+          "ops-06",
+          "ai-04",
+          "ops-04",
+          "dev-04"
+        ]
+      },
+      {
+        "query": "q13",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-07",
+          "ai-03",
+          "ops-02",
+          "ai-02",
+          "dev-01"
+        ]
+      },
+      {
+        "query": "q14",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-02",
+          "ops-04",
+          "ai-02",
+          "ops-05",
+          "ops-02"
+        ]
+      },
+      {
+        "query": "q15",
+        "recall@5": 0.0,
+        "top5Docs": [
+          "dev-04",
+          "data-01",
+          "sec-04",
+          "ops-05",
+          "ops-01"
+        ]
+      },
+      {
+        "query": "q16",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-02",
+          "data-04",
+          "sec-01",
+          "dev-06",
+          "sec-03"
+        ]
+      },
+      {
+        "query": "q17",
+        "recall@5": 0.5,
+        "top5Docs": [
+          "dev-01",
+          "sec-02",
+          "data-04",
+          "ai-04",
+          "ai-01"
+        ]
+      },
+      {
+        "query": "q18",
+        "recall@5": 0.0,
+        "top5Docs": [
+          "sec-03",
+          "data-04",
+          "ops-02",
+          "dev-07",
+          "ops-03"
+        ]
+      },
+      {
+        "query": "q19",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-03",
+          "data-04",
+          "ai-01",
+          "ai-04",
+          "ops-04"
+        ]
+      },
+      {
+        "query": "q20",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-05",
+          "sec-04",
+          "sec-05",
+          "ai-04",
+          "ops-05"
+        ]
+      },
+      {
+        "query": "q21",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-03",
+          "ai-04",
+          "ai-01",
+          "dev-04",
+          "sec-02"
+        ]
+      },
+      {
+        "query": "q22",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ai-03",
+          "data-04",
+          "ops-05",
+          "sec-05",
+          "sec-02"
+        ]
+      },
+      {
+        "query": "q23",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ai-04",
+          "sec-02",
+          "dev-01",
+          "data-04",
+          "org-03"
+        ]
+      },
+      {
+        "query": "q24",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-06",
+          "ops-04",
+          "ops-05",
+          "data-04",
+          "ops-06"
+        ]
+      },
+      {
+        "query": "q25",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-01",
+          "ai-02",
+          "ops-02",
+          "dev-06",
+          "ops-01"
+        ]
+      },
+      {
+        "query": "q26",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-04",
+          "data-02",
+          "sec-01",
+          "dev-07",
+          "ops-06"
+        ]
+      },
+      {
+        "query": "q27",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ai-01",
+          "ops-04",
+          "sec-05",
+          "ai-03",
+          "ops-01"
+        ]
+      },
+      {
+        "query": "q28",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-05",
+          "ai-02",
+          "sec-01",
+          "ops-05",
+          "ai-04"
+        ]
+      },
+      {
+        "query": "q29",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "org-01",
+          "sec-04",
+          "data-01",
+          "dev-06",
+          "ops-01"
+        ]
+      },
+      {
+        "query": "q30",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ai-02",
+          "data-03",
+          "dev-06",
+          "data-01",
+          "ops-05"
+        ]
+      },
+      {
+        "query": "q31",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-06",
+          "sec-03",
+          "ops-03",
+          "sec-04",
+          "ops-01"
+        ]
+      },
+      {
+        "query": "q32",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-04",
+          "ops-05",
+          "dev-07",
+          "ops-02",
+          "data-02"
+        ]
+      },
+      {
+        "query": "q33",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-06",
+          "ai-02",
+          "dev-01",
+          "org-03",
+          "ops-04"
+        ]
+      },
+      {
+        "query": "q34",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-07",
+          "ai-01",
+          "dev-04",
+          "dev-06",
+          "ops-05"
+        ]
+      },
+      {
+        "query": "q35",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-04",
+          "ops-05",
+          "ai-04",
+          "ai-01",
+          "ops-04"
+        ]
+      },
+      {
+        "query": "q36",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-03",
+          "sec-02",
+          "dev-04",
+          "data-04",
+          "dev-06"
+        ]
+      },
+      {
+        "query": "q37",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ai-01",
+          "data-03",
+          "ai-03",
+          "sec-05",
+          "ai-04"
+        ]
+      },
+      {
+        "query": "q38",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-07",
+          "sec-01",
+          "ops-06",
+          "ops-01",
+          "ops-04"
+        ]
+      },
+      {
+        "query": "q39",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-05",
+          "dev-06",
+          "ai-04",
+          "ai-03",
+          "ops-06"
+        ]
+      },
+      {
+        "query": "q40",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-03",
+          "ai-02",
+          "ai-03",
+          "dev-02",
+          "ops-06"
+        ]
+      },
+      {
+        "query": "q41",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-02",
+          "ops-01",
+          "data-01",
+          "org-01",
+          "ai-02"
+        ]
+      },
+      {
+        "query": "q42",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "sec-01",
+          "sec-02",
+          "data-04",
+          "data-02",
+          "org-03"
+        ]
+      },
+      {
+        "query": "q43",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ai-01",
+          "data-04",
+          "sec-03",
+          "sec-05",
+          "ops-04"
+        ]
+      },
+      {
+        "query": "q44",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "ops-05",
+          "ops-04",
+          "dev-04",
+          "sec-02",
+          "dev-07"
+        ]
+      },
+      {
+        "query": "q45",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "data-01",
+          "data-02",
+          "ai-02",
+          "dev-06",
+          "ops-04"
+        ]
+      },
+      {
+        "query": "q46",
+        "recall@5": 1.0,
+        "top5Docs": [
+          "dev-06",
+          "dev-07",
+          "ai-02",
+          "sec-05",
+          "ops-06"
+        ]
+      }
+    ]
+  }
+}
