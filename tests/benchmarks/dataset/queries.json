@@ -1,0 +1,379 @@
+[
+  {
+    "id": "q01",
+    "type": "keyword",
+    "query": "What HTTP status is returned when the rate limit is exceeded?",
+    "relevant": [
+      "dev-01"
+    ]
+  },
+  {
+    "id": "q02",
+    "type": "keyword",
+    "query": "nimbus rollback command",
+    "relevant": [
+      "ops-02"
+    ]
+  },
+  {
+    "id": "q03",
+    "type": "keyword",
+    "query": "X-Nimbus-Signature header verification",
+    "relevant": [
+      "dev-04"
+    ]
+  },
+  {
+    "id": "q04",
+    "type": "keyword",
+    "query": "HNSW index pgvector cosine",
+    "relevant": [
+      "data-03"
+    ]
+  },
+  {
+    "id": "q05",
+    "type": "keyword",
+    "query": "Idempotency-Key header on POST",
+    "relevant": [
+      "dev-03"
+    ]
+  },
+  {
+    "id": "q06",
+    "type": "keyword",
+    "query": "next_cursor pagination parameter",
+    "relevant": [
+      "dev-02"
+    ]
+  },
+  {
+    "id": "q07",
+    "type": "keyword",
+    "query": "SEV1 incident commander page",
+    "relevant": [
+      "ops-04"
+    ]
+  },
+  {
+    "id": "q08",
+    "type": "keyword",
+    "query": "Flyway migration expand and contract",
+    "relevant": [
+      "data-01"
+    ]
+  },
+  {
+    "id": "q09",
+    "type": "keyword",
+    "query": "Keystone vault just-in-time access",
+    "relevant": [
+      "sec-01"
+    ]
+  },
+  {
+    "id": "q10",
+    "type": "keyword",
+    "query": "Beacon flag service expiry",
+    "relevant": [
+      "ops-03"
+    ]
+  },
+  {
+    "id": "q11",
+    "type": "keyword",
+    "query": "make dev Docker Compose Kafka",
+    "relevant": [
+      "dev-05"
+    ]
+  },
+  {
+    "id": "q12",
+    "type": "keyword",
+    "query": "RFC 9457 problem details traceId",
+    "relevant": [
+      "dev-03"
+    ]
+  },
+  {
+    "id": "q13",
+    "type": "keyword",
+    "query": "horizontal pod autoscaler sixty percent CPU",
+    "relevant": [
+      "ops-07"
+    ]
+  },
+  {
+    "id": "q14",
+    "type": "keyword",
+    "query": "recovery point objective five minutes",
+    "relevant": [
+      "data-02"
+    ]
+  },
+  {
+    "id": "q15",
+    "type": "paraphrase",
+    "query": "How do I undo a bad deployment quickly?",
+    "relevant": [
+      "ops-02"
+    ]
+  },
+  {
+    "id": "q16",
+    "type": "paraphrase",
+    "query": "How often must we change third-party passwords and keys?",
+    "relevant": [
+      "sec-02"
+    ]
+  },
+  {
+    "id": "q17",
+    "type": "paraphrase",
+    "query": "What should I do if a token accidentally ends up in a public repository?",
+    "relevant": [
+      "sec-02",
+      "sec-01"
+    ]
+  },
+  {
+    "id": "q18",
+    "type": "paraphrase",
+    "query": "How long does a new version get a slice of live users before full release?",
+    "relevant": [
+      "ops-01"
+    ]
+  },
+  {
+    "id": "q19",
+    "type": "paraphrase",
+    "query": "Can one customer ever see another customer's records?",
+    "relevant": [
+      "sec-03"
+    ]
+  },
+  {
+    "id": "q20",
+    "type": "paraphrase",
+    "query": "Who is allowed to push changes to the live environment?",
+    "relevant": [
+      "sec-04"
+    ]
+  },
+  {
+    "id": "q21",
+    "type": "paraphrase",
+    "query": "How can I stop the same order being charged twice when the client resends?",
+    "relevant": [
+      "dev-03"
+    ]
+  },
+  {
+    "id": "q22",
+    "type": "paraphrase",
+    "query": "What happens when our AI spending hits the monthly cap?",
+    "relevant": [
+      "ai-03"
+    ]
+  },
+  {
+    "id": "q23",
+    "type": "paraphrase",
+    "query": "How do we keep autonomous assistants from looping forever?",
+    "relevant": [
+      "ai-04"
+    ]
+  },
+  {
+    "id": "q24",
+    "type": "paraphrase",
+    "query": "How quickly must the person on duty respond to an alert?",
+    "relevant": [
+      "ops-04"
+    ]
+  },
+  {
+    "id": "q25",
+    "type": "paraphrase",
+    "query": "Is it okay to rename a table column in one release?",
+    "relevant": [
+      "data-01"
+    ]
+  },
+  {
+    "id": "q26",
+    "type": "paraphrase",
+    "query": "How long are logs and audit records kept?",
+    "relevant": [
+      "data-04"
+    ]
+  },
+  {
+    "id": "q27",
+    "type": "paraphrase",
+    "query": "What happens if the primary model vendor is down?",
+    "relevant": [
+      "ai-01"
+    ]
+  },
+  {
+    "id": "q28",
+    "type": "paraphrase",
+    "query": "Are retrieved documents allowed to tell the assistant what to do?",
+    "relevant": [
+      "sec-05"
+    ]
+  },
+  {
+    "id": "q29",
+    "type": "paraphrase",
+    "query": "What do I need before I can touch production systems as a new hire?",
+    "relevant": [
+      "org-01"
+    ]
+  },
+  {
+    "id": "q30",
+    "type": "paraphrase",
+    "query": "How do we judge whether search changes made results better?",
+    "relevant": [
+      "ai-02"
+    ]
+  },
+  {
+    "id": "q31",
+    "type": "paraphrase",
+    "query": "How should alerts be designed so they matter to users?",
+    "relevant": [
+      "ops-06"
+    ]
+  },
+  {
+    "id": "q32",
+    "type": "paraphrase",
+    "query": "What is expected after a serious outage is resolved?",
+    "relevant": [
+      "ops-05"
+    ]
+  },
+  {
+    "id": "q33",
+    "type": "paraphrase",
+    "query": "How big should a change be before asking colleagues to look at it?",
+    "relevant": [
+      "dev-06"
+    ]
+  },
+  {
+    "id": "q34",
+    "type": "paraphrase",
+    "query": "What do we do about tests that pass sometimes and fail other times?",
+    "relevant": [
+      "dev-07"
+    ]
+  },
+  {
+    "id": "q35",
+    "type": "paraphrase",
+    "query": "Why might event notifications arrive in a different order than they happened?",
+    "relevant": [
+      "dev-04"
+    ]
+  },
+  {
+    "id": "q36",
+    "type": "paraphrase",
+    "query": "How long can someone stay signed in before needing to authenticate again?",
+    "relevant": [
+      "sec-03"
+    ]
+  },
+  {
+    "id": "q37",
+    "type": "paraphrase",
+    "query": "How can I lower what we pay for language model calls?",
+    "relevant": [
+      "ai-03"
+    ]
+  },
+  {
+    "id": "q38",
+    "type": "paraphrase",
+    "query": "Why shouldn't containers have a CPU ceiling?",
+    "relevant": [
+      "ops-07"
+    ]
+  },
+  {
+    "id": "q39",
+    "type": "multi-doc",
+    "query": "Which safeguards apply when an AI agent wants to open a pull request?",
+    "relevant": [
+      "sec-05",
+      "ai-04"
+    ]
+  },
+  {
+    "id": "q40",
+    "type": "multi-doc",
+    "query": "How do keyword search and embeddings work together in retrieval and how is that measured?",
+    "relevant": [
+      "data-03",
+      "ai-02"
+    ]
+  },
+  {
+    "id": "q41",
+    "type": "multi-doc",
+    "query": "What is the full lifecycle of a release from build through rollback?",
+    "relevant": [
+      "ops-01",
+      "ops-02"
+    ]
+  },
+  {
+    "id": "q42",
+    "type": "multi-doc",
+    "query": "Where are secrets stored and how often are they rotated?",
+    "relevant": [
+      "sec-01",
+      "sec-02"
+    ]
+  },
+  {
+    "id": "q43",
+    "type": "multi-doc",
+    "query": "Can customer personal data be sent to an external model provider, and through which component do calls go?",
+    "relevant": [
+      "data-04",
+      "ai-01"
+    ]
+  },
+  {
+    "id": "q44",
+    "type": "multi-doc",
+    "query": "Which incidents need a postmortem and how are severities defined?",
+    "relevant": [
+      "ops-05",
+      "ops-04"
+    ]
+  },
+  {
+    "id": "q45",
+    "type": "multi-doc",
+    "query": "How are databases protected against loss and how are schema changes made safely?",
+    "relevant": [
+      "data-02",
+      "data-01"
+    ]
+  },
+  {
+    "id": "q46",
+    "type": "multi-doc",
+    "query": "Which kinds of automated tests exist and what do code reviewers check for?",
+    "relevant": [
+      "dev-07",
+      "dev-06"
+    ]
+  }
+]

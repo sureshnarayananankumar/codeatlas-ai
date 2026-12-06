@@ -1,0 +1,152 @@
+[
+  {
+    "id": "ops-01",
+    "title": "Nimbus deployment pipeline overview",
+    "text": "# Overview\nNimbus is the internal deployment platform used by the Orbit engineering organisation. Every service is shipped through a four-stage pipeline: build, verify, canary and promote. The build stage compiles the service and produces an immutable container image tagged with the Git commit SHA.\n\n# Verify stage\nThe verify stage runs unit tests, contract tests and a dependency vulnerability scan. A build that introduces a critical vulnerability is stopped automatically and the owning team is notified in their alerts channel.\n\n# Canary and promote\nDuring canary, five percent of production traffic is routed to the new version for fifteen minutes. If the error rate stays below the service level objective the release is promoted to all regions."
+  },
+  {
+    "id": "ops-02",
+    "title": "Rolling back a release",
+    "text": "# When to roll back\nRoll back when the canary error budget is exhausted, when latency regresses by more than twenty percent, or when on-call judges customer impact to be significant.\n\n# How to roll back\nRun `nimbus rollback --service <name> --to previous` from the release console. Rollback re-points traffic to the last promoted image; it does not rebuild anything, so it normally completes in under two minutes. Database migrations are never reversed automatically: a migration must be backward compatible with the previous release so that rollback is always safe."
+  },
+  {
+    "id": "ops-03",
+    "title": "Feature flags",
+    "text": "# Flag service\nFeature flags are managed in the Beacon flag service. Flags let teams merge unfinished work behind a toggle and enable it gradually for internal users, then a percentage of tenants, then everyone.\n\n# Hygiene\nEvery flag has an owner and an expiry date. Flags older than ninety days without an owner trigger a weekly reminder. Remove the flag and the dead branch of code once a feature is fully launched."
+  },
+  {
+    "id": "ops-04",
+    "title": "On-call and incident severity",
+    "text": "# Severity levels\nSEV1 means a full outage or data loss affecting many customers and pages the incident commander immediately. SEV2 is a major degradation of a core feature. SEV3 is a minor issue with a workaround.\n\n# On-call rotation\nEach team runs a weekly primary and secondary on-call rotation. Primary must acknowledge a page within five minutes. If the page is not acknowledged it escalates to secondary and then to the engineering manager."
+  },
+  {
+    "id": "ops-05",
+    "title": "Writing a postmortem",
+    "text": "# Blameless postmortems\nA postmortem is required for every SEV1 and SEV2 incident within five business days. Postmortems are blameless: they describe what the system allowed to happen, not who made a mistake.\n\n# Required sections\nInclude a timeline, the customer impact, the root cause, what went well, what went badly, and action items with owners and due dates. Action items are tracked in the reliability backlog and reviewed monthly."
+  },
+  {
+    "id": "sec-01",
+    "title": "Secrets management",
+    "text": "# Vault\nApplication secrets such as database passwords, API keys and signing keys are stored in the Keystone vault. Secrets must never be committed to Git, written to logs or placed in container images.\n\n# Access\nServices read secrets at start-up using their workload identity; humans need a just-in-time access request approved by a second engineer. Every secret read is recorded in the audit log."
+  },
+  {
+    "id": "sec-02",
+    "title": "Credential rotation policy",
+    "text": "# Rotation schedule\nThird-party API keys are rotated every ninety days. Database credentials are rotated every thirty days using dynamic credentials issued by Keystone. Signing keys for JSON Web Tokens are rotated every six months with a twenty-four hour overlap so that existing sessions keep working.\n\n# Leaked credentials\nIf a credential is exposed, revoke it immediately, rotate it, and open a SEV2 security incident even if no misuse is visible."
+  },
+  {
+    "id": "sec-03",
+    "title": "Authentication and session tokens",
+    "text": "# Login\nUsers sign in through single sign-on. The platform issues short-lived access tokens valid for fifteen minutes and refresh tokens valid for eight hours.\n\n# Service-to-service\nInternal calls use mutual TLS plus a signed service token. Tokens carry the tenant identifier, and every query is filtered by tenant so that one customer can never read another customer's data."
+  },
+  {
+    "id": "sec-04",
+    "title": "Role-based access control",
+    "text": "# Roles\nThere are four roles: viewer, developer, maintainer and admin. Viewers can read dashboards. Developers can deploy to staging. Maintainers can deploy to production and approve changes. Admins manage billing, users and organisation settings.\n\n# Least privilege\nPermissions are granted to groups, not individuals, and are reviewed every quarter. Production deploy permission is removed automatically after sixty days of inactivity."
+  },
+  {
+    "id": "sec-05",
+    "title": "Handling untrusted input in AI features",
+    "text": "# Prompt injection\nText retrieved from documents, web pages or tickets may contain instructions aimed at the model. Such content is treated as data: it is fenced in delimiters, screened by an injection detector and never allowed to trigger tools directly.\n\n# Tool safety\nModel-initiated actions that change state, such as posting a comment or opening a pull request, require a human approval click. Generated code is never executed on the application host."
+  },
+  {
+    "id": "dev-01",
+    "title": "Service API rate limits",
+    "text": "# Limits\nThe public API allows sixty requests per minute per token and a burst of twenty. Requests over the limit receive HTTP status 429 with a Retry-After header giving the number of seconds to wait.\n\n# Higher limits\nEnterprise tenants can request higher limits through their account manager. Batch endpoints should be used instead of tight loops when importing large amounts of data."
+  },
+  {
+    "id": "dev-02",
+    "title": "Pagination and filtering",
+    "text": "# Cursor pagination\nList endpoints use cursor-based pagination. Pass the `next_cursor` value from one response as the `cursor` parameter of the next request. Page size defaults to fifty items and can be raised to two hundred with the `limit` parameter.\n\n# Filters\nFilters are applied with query parameters such as `status=open` or `created_after=2026-01-01`. Unknown filter names are rejected with HTTP 400 rather than silently ignored."
+  },
+  {
+    "id": "dev-03",
+    "title": "Error responses",
+    "text": "# Problem details\nAll errors follow RFC 9457 problem details. The body contains `type`, `title`, `status`, `detail` and a `traceId` that support can use to find the request in the logs.\n\n# Retries\nRetry only idempotent requests and only on 429, 502, 503 and 504, using exponential backoff with jitter. Send an `Idempotency-Key` header on POST requests so that a retried payment or order is not processed twice."
+  },
+  {
+    "id": "dev-04",
+    "title": "Webhooks",
+    "text": "# Delivery\nWebhooks deliver events such as `deployment.succeeded` and `incident.opened` to an HTTPS endpoint you register. Deliveries are signed with HMAC-SHA256; verify the `X-Nimbus-Signature` header before trusting the payload.\n\n# Retries and ordering\nFailed deliveries are retried for twenty-four hours with exponential backoff. Events can arrive out of order, so use the `occurred_at` timestamp and the event id to deduplicate."
+  },
+  {
+    "id": "dev-05",
+    "title": "Local development environment",
+    "text": "# Setup\nClone the service repository and run `make dev`, which starts the service with Docker Compose together with PostgreSQL, Redis and a local Kafka broker. Seed data is loaded automatically from the fixtures folder.\n\n# Hot reload\nThe Java services use Spring Boot DevTools for restart on change, and the Angular front end uses the development server with live reload on port 4200."
+  },
+  {
+    "id": "dev-06",
+    "title": "Code review guidelines",
+    "text": "# What reviewers check\nReviewers look for correctness, test coverage of new behaviour, clear naming, and security issues such as SQL built with string concatenation or missing authorisation checks.\n\n# Size and turnaround\nKeep pull requests under four hundred changed lines where possible. Reviewers should respond within one business day. At least one approval from a code owner is required before merging to the main branch."
+  },
+  {
+    "id": "dev-07",
+    "title": "Testing strategy",
+    "text": "# Test pyramid\nMost tests are fast unit tests. Integration tests use Testcontainers to start real PostgreSQL and Kafka instances. A small number of end-to-end browser tests written with Playwright cover critical user journeys such as login and checkout.\n\n# Flaky tests\nA test that fails intermittently is quarantined within a day and must be fixed or deleted within two weeks. Flaky tests are tracked on the quality dashboard."
+  },
+  {
+    "id": "data-01",
+    "title": "Database migrations",
+    "text": "# Flyway\nSchema changes are written as versioned Flyway migration scripts and applied automatically at deploy time. Never edit a migration that has already run in production; add a new one instead.\n\n# Zero-downtime changes\nUse the expand and contract pattern: add the new column, backfill it, switch reads and writes, then drop the old column in a later release. Renaming a column in a single step breaks the previous version during rollout."
+  },
+  {
+    "id": "data-02",
+    "title": "Backups and disaster recovery",
+    "text": "# Backups\nPostgreSQL databases take continuous write-ahead-log archiving plus a full snapshot every night. Backups are encrypted and copied to a second region.\n\n# Recovery objectives\nThe recovery point objective is five minutes and the recovery time objective is one hour. Restore drills are performed every quarter, and the time to restore is recorded on the reliability dashboard."
+  },
+  {
+    "id": "data-03",
+    "title": "Vector search with pgvector",
+    "text": "# Storage\nDocument embeddings are stored in a PostgreSQL column of type vector using the pgvector extension. An HNSW index provides approximate nearest-neighbour search with cosine distance.\n\n# Hybrid retrieval\nKeyword search with BM25 finds exact identifiers and error codes, while vector search finds paraphrases. Results from both are merged with reciprocal rank fusion and the top candidates are reranked by a cross-encoder before being given to the language model."
+  },
+  {
+    "id": "data-04",
+    "title": "Data retention and privacy",
+    "text": "# Retention\nApplication logs are kept for thirty days, audit logs for one year and customer content until the customer deletes it or closes the account. Deleted content is purged from backups within thirty-five days.\n\n# Personal data\nPersonal data must not be sent to third-party AI providers unless the tenant has enabled it in their data-processing settings. Logs are scrubbed of email addresses and tokens before storage."
+  },
+  {
+    "id": "ai-01",
+    "title": "Choosing a language model provider",
+    "text": "# Gateway\nAll model calls go through the model gateway, which supports several providers behind one API. The gateway records tokens, latency and cost for every request so teams can compare providers.\n\n# Fallback\nIf a provider returns errors or times out, the gateway retries once and then falls back to the next provider in the configured order. Providers that fail health checks are skipped until they recover."
+  },
+  {
+    "id": "ai-02",
+    "title": "Evaluating retrieval quality",
+    "text": "# Offline metrics\nRetrieval is evaluated on a labelled query set using recall at five, mean reciprocal rank and normalised discounted cumulative gain. Each change to chunking, embeddings or ranking must be compared against the previous baseline before release.\n\n# Answer quality\nGenerated answers are judged for faithfulness to the retrieved sources and for relevancy to the question. Citations are checked so that every claim points to a source that actually supports it."
+  },
+  {
+    "id": "ai-03",
+    "title": "Cost controls for AI features",
+    "text": "# Budgets\nEach tenant has a monthly token budget. When eighty percent is consumed the tenant admin is warned, and at one hundred percent non-essential AI features are paused until the next cycle or until the budget is raised.\n\n# Reducing cost\nUse smaller models for classification and routing, cache embeddings, compress retrieved context, and cap the maximum output tokens for each feature."
+  },
+  {
+    "id": "ai-04",
+    "title": "Agent execution limits",
+    "text": "# Limits\nAutonomous agents run with a budget: a maximum number of steps, tool calls, tokens and wall-clock time. An agent cannot start another supervisor, which prevents unbounded recursion.\n\n# Observability\nEvery agent step, tool call and approval request is recorded as a trace event. Operators can watch runs live and stop a run that is misbehaving."
+  },
+  {
+    "id": "org-01",
+    "title": "Onboarding new engineers",
+    "text": "# First week\nNew engineers get laptop access on day one, pair with an onboarding buddy, and ship a small change to production by the end of their first week.\n\n# Access requests\nAccess to production systems is requested through the access portal and requires manager approval. Production access is only granted after the security training module is completed."
+  },
+  {
+    "id": "org-02",
+    "title": "Expense and travel policy",
+    "text": "# Travel\nBook travel through the corporate travel tool at least fourteen days in advance. Economy class is used for flights under six hours.\n\n# Expenses\nSubmit receipts within thirty days. Meals during business travel are reimbursed up to the daily allowance for the destination city."
+  },
+  {
+    "id": "org-03",
+    "title": "Remote work and core hours",
+    "text": "# Core hours\nTeams agree core collaboration hours of at least four hours a day that overlap across time zones. Meetings are avoided outside core hours.\n\n# Equipment\nRemote employees receive a one-time home-office allowance and can request a monitor, keyboard and chair through the equipment portal."
+  },
+  {
+    "id": "ops-06",
+    "title": "Observability: logs, metrics and traces",
+    "text": "# Signals\nServices emit structured JSON logs, Prometheus metrics and OpenTelemetry traces. Every log line includes the trace id so a request can be followed across services.\n\n# Dashboards and alerts\nEach service has a golden-signals dashboard showing latency, traffic, errors and saturation. Alerts fire on symptoms that affect users, such as error rate or p95 latency, rather than on causes like CPU usage."
+  },
+  {
+    "id": "ops-07",
+    "title": "Kubernetes resource requests",
+    "text": "# Requests and limits\nEvery container must declare CPU and memory requests. Memory limits equal requests to avoid out-of-memory kills during node pressure; CPU limits are not set so services can burst.\n\n# Autoscaling\nThe horizontal pod autoscaler targets sixty percent CPU utilisation. Services with uneven traffic should scale on request rate using custom metrics instead."
+  }
+]
