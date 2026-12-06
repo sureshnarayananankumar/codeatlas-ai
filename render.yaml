@@ -1,0 +1,39 @@
+# Render Blueprint for the CodeAtlas API (free web service, Docker).
+# PostgreSQL + pgvector is hosted on Neon (free tier); its JDBC URL is entered as DATABASE_URL.
+# Secrets marked sync:false are entered in the Render dashboard and are never committed.
+services:
+  - type: web
+    name: codeatlas-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./docker/backend.Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL          # jdbc:postgresql://<host>/<db>?sslmode=require
+        sync: false
+      - key: DATABASE_USERNAME
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: CORS_ORIGINS          # e.g. https://<user>.github.io
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENCRYPTION_KEY        # 256-bit random, base64 (AES-256-GCM)
+        generateValue: true
+      - key: DEMO_ENABLED
+        value: "true"
+      - key: DB_POOL_SIZE
+        value: "4"
+      - key: DEMO_DAILY_AGENT_RUNS
+        value: "40"
+      - key: DEMO_DAILY_LLM_CALLS
+        value: "400"
