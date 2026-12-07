@@ -116,6 +116,16 @@ class PlatformIntegrationTest {
     }
 
     @Test
+    void clientErrorsAreNotReportedAsServerErrors() throws Exception {
+        // unknown endpoint -> 404, incomplete body -> 400, admin write by demo -> 403 before validation
+        mvc.perform(get("/api/does-not-exist").header("Authorization", "Bearer " + admin)).andExpect(status().isNotFound());
+        mvc.perform(post("/api/tokens").header("Authorization", "Bearer " + admin).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"name\":\"x\"")).andExpect(status().isBadRequest());
+        mvc.perform(post("/api/admin/users").header("Authorization", "Bearer " + demo).contentType(MediaType.APPLICATION_JSON)
+                .content("{}")).andExpect(status().isForbidden());
+    }
+
+    @Test
     void badPasswordIsRejectedWithoutRevealingAccounts() throws Exception {
         mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON).content("{\"email\":\"admin@codeatlas.dev\",\"password\":\"wrong-password\"}"))
                 .andExpect(status().isUnauthorized()).andExpect(jsonPath("$.detail").value("Invalid e-mail or password"));
