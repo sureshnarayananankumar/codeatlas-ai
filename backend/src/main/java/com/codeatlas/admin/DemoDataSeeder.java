@@ -88,7 +88,7 @@ public class DemoDataSeeder {
         User demo = demoPasswordSet
                 ? ensureUser(org, d.demoEmail(), "Demo User", d.demoPassword(), Role.DEMO)
                 : users.findByEmailIgnoreCase(d.demoEmail()).orElseGet(() -> ensureUser(org, d.demoEmail(), "Demo User",
-                        java.util.UUID.randomUUID() + "-" + java.util.UUID.randomUUID(), Role.DEMO));
+                        randomPassword(), Role.DEMO));
         if (seedUser == null) seedUser = demo;
         Caller caller = new Caller(org.getId(), seedUser.getId(), false, "seed");
         mcp.ensureBuiltin(org.getId(), System.getenv().getOrDefault("MCP_PUBLIC_URL", null));
@@ -105,6 +105,13 @@ public class DemoDataSeeder {
             if (!files.isEmpty()) code.importFiles(caller, GitHubService.SAMPLE_REPO, "sample", files);
         }
         log.info("Demo organisation ready ({})", org.getId());
+    }
+
+    /** 48 random bytes, base64url: high entropy and within bcrypt's 72-byte input limit. */
+    static String randomPassword() {
+        byte[] b = new byte[48];
+        new java.security.SecureRandom().nextBytes(b);
+        return java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(b);
     }
 
     private User ensureUser(Organization org, String email, String name, String password, Role role) {
