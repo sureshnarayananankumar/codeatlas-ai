@@ -2,6 +2,8 @@ package com.codeatlas.auth;
 
 import com.codeatlas.audit.AuditService;
 import com.codeatlas.common.ApiException;
+import com.codeatlas.config.AppProperties;
+import com.codeatlas.security.Role;
 import com.codeatlas.security.AuthUser;
 import com.codeatlas.security.CurrentUser;
 import com.codeatlas.security.JwtService;
@@ -37,15 +39,18 @@ public class AuthController {
     private final PasswordEncoder encoder;
     private final JwtService jwt;
     private final AuditService audit;
+    private final AppProperties props;
     /** Hash checked when the e-mail does not exist, so response time does not reveal registered accounts. */
     private final String dummyHash;
 
-    public AuthController(UserRepository users, OrganizationRepository orgs, PasswordEncoder encoder, JwtService jwt, AuditService audit) {
+    public AuthController(UserRepository users, OrganizationRepository orgs, PasswordEncoder encoder, JwtService jwt, AuditService audit,
+                          AppProperties props) {
         this.users = users;
         this.orgs = orgs;
         this.encoder = encoder;
         this.jwt = jwt;
         this.audit = audit;
+        this.props = props;
         this.dummyHash = encoder.encode("timing-equaliser-" + System.nanoTime());
     }
 
@@ -86,6 +91,25 @@ public class AuthController {
         u.setLastLoginAt(Instant.now());
         users.save(u);
         audit.record(u.getTenantId(), u.getEmail(), "LOGIN", u.getEmail(), "role=" + u.getRole(), "SUCCESS");
+        return tokens(u);
+    }
+
+    /**
+     * One-click public demo session. Only works when demo mode is on, and only ever signs in as the seeded DEMO-role
+     * user of the synthetic demo organisation: no administrative role, no private data, rate-limited like any
+     * anonymous endpoint.
+     */
+    @PostMapping("/demo")
+    public TokenResponse demo() {
+        if (!props.demo().enabled()) throw new ApiException(HttpStatus.NOT_FOUND, "Demo mode is disabled");
+        User u = users.findByEmailIgnoreCase(props.demo().demoEmail())
+                .filter(User::isEnabled)
+                .filter(x -> x.getRole() == Role.DEMO)
+                .filter(x -> orgs.findById(x.getTenantId()).map(Organization::isDemo).orElse(false))
+                .orElseThrow(() -> new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "The demo account is still being prepared. Retry in a minute."));
+        u.setLastLoginAt(Instant.now());
+        users.save(u);
+        audit.record(u.getTenantId(), u.getEmail(), "LOGIN", u.getEmail(), "one-click demo", "SUCCESS");
         return tokens(u);
     }
 

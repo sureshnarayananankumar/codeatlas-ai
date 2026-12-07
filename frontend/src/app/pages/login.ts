@@ -29,7 +29,10 @@ import { ErrorBanner } from '../shared/ui';
       </section>
       <section class="card form">
         <h2>Sign in</h2>
-        <p class="muted">Use your organisation account or the public demo account listed in the project README.</p>
+        <button mat-flat-button class="full demo" type="button" (click)="demo()" [disabled]="busy()">
+          <mat-icon>play_arrow</mat-icon> Try the demo (no sign-up)
+        </button>
+        <p class="muted small">Read-only demo role on synthetic data. Or sign in with your organisation account:</p>
         <form (ngSubmit)="submit()" #f="ngForm">
           <mat-form-field appearance="outline">
             <mat-label>E-mail</mat-label>
@@ -66,6 +69,7 @@ import { ErrorBanner } from '../shared/ui';
     .form h2 { margin: 0 0 6px; }
     .small { font-size: 12px; }
     .theme { margin-top: 12px; }
+    .demo { margin: 6px 0 4px; }
     @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
   `,
 })
@@ -79,11 +83,19 @@ export class LoginPage {
   readonly error = signal<string | null>(null);
   readonly show = signal(false);
 
-  async submit(): Promise<void> {
+  submit(): Promise<void> {
+    return this.run(() => this.auth.login(this.email.trim(), this.password));
+  }
+
+  demo(): Promise<void> {
+    return this.run(() => this.auth.loginDemo());
+  }
+
+  private async run(signIn: () => Promise<void>): Promise<void> {
     this.busy.set(true);
     this.error.set(null);
     try {
-      await this.auth.login(this.email.trim(), this.password);
+      await signIn();
       await this.router.navigate(['/dashboard']);
     } catch (e) {
       this.error.set(e instanceof TypeError ? 'Cannot reach the API. It may be starting up - retry in a few seconds.' : (e as Error).message);

@@ -21,6 +21,14 @@ test('signs in and shows the executive dashboard', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Administration' })).toHaveCount(0);
 });
 
+test('one-click demo opens the dashboard as the restricted demo user', async ({ page }) => {
+  await mockApi(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: /Try the demo/ }).click();
+  await expect(page.getByText('Public demo')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Administration' })).toHaveCount(0);
+});
+
 test('admin sees administration navigation', async ({ page }) => {
   await mockApi(page, 'ADMIN');
   await login(page);

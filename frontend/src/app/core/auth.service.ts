@@ -41,10 +41,19 @@ export class AuthService {
   }
 
   async login(email: string, password: string): Promise<void> {
-    const res = await fetch(`${config().apiUrl}/api/auth/login`, {
+    await this.signIn('/api/auth/login', { email, password });
+  }
+
+  /** One-click public demo session (restricted DEMO role, synthetic data). */
+  async loginDemo(): Promise<void> {
+    await this.signIn('/api/auth/demo', {});
+  }
+
+  private async signIn(path: string, payload: object): Promise<void> {
+    const res = await fetch(`${config().apiUrl}${path}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify(payload),
     });
     const body = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(body?.detail ?? `Login failed (${res.status})`);

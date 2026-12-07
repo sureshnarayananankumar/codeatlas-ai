@@ -9,6 +9,7 @@ export async function mockApi(page: Page, role: 'ADMIN' | 'DEMO' = 'DEMO'): Prom
     const url = new URL(route.request().url());
     const p = url.pathname;
     const method = route.request().method();
+    if (p === '/api/auth/demo') return json(route, { accessToken: 'a', refreshToken: 'r', expiresInSeconds: 1800, user });
     if (p === '/api/auth/login') {
       const b = route.request().postDataJSON();
       return b.password === 'demo-pass' ? json(route, { accessToken: 'a', refreshToken: 'r', expiresInSeconds: 1800, user }) : json(route, { detail: 'Invalid e-mail or password' }, 401);

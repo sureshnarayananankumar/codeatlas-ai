@@ -82,14 +82,14 @@ public class DemoDataSeeder {
         User seedUser = null;
         AppProperties.Demo d = props.demo();
         if (d.adminPassword() != null && d.adminPassword().length() >= 12) seedUser = ensureUser(org, d.adminEmail(), "Demo Administrator", d.adminPassword(), Role.ADMIN);
-        if (d.demoPassword() != null && d.demoPassword().length() >= 8) {
-            User demo = ensureUser(org, d.demoEmail(), "Demo User", d.demoPassword(), Role.DEMO);
-            if (seedUser == null) seedUser = demo;
-        }
-        if (seedUser == null) {
-            log.warn("Demo enabled but neither ADMIN_PASSWORD nor DEMO_PASSWORD is set: no users created");
-            return;
-        }
+        // The demo user always exists so the one-click demo works. Without DEMO_PASSWORD it gets a random
+        // password that is never logged or shown, so it can only be reached through POST /api/auth/demo.
+        boolean demoPasswordSet = d.demoPassword() != null && d.demoPassword().length() >= 8;
+        User demo = demoPasswordSet
+                ? ensureUser(org, d.demoEmail(), "Demo User", d.demoPassword(), Role.DEMO)
+                : users.findByEmailIgnoreCase(d.demoEmail()).orElseGet(() -> ensureUser(org, d.demoEmail(), "Demo User",
+                        java.util.UUID.randomUUID() + "-" + java.util.UUID.randomUUID(), Role.DEMO));
+        if (seedUser == null) seedUser = demo;
         Caller caller = new Caller(org.getId(), seedUser.getId(), false, "seed");
         mcp.ensureBuiltin(org.getId(), System.getenv().getOrDefault("MCP_PUBLIC_URL", null));
         seedIssues(org);

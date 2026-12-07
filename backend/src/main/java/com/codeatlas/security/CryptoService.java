@@ -36,7 +36,16 @@ public class CryptoService {
             try {
                 raw = Base64.getDecoder().decode(k.trim());
             } catch (IllegalArgumentException e) {
-                log.error("ENCRYPTION_KEY is not valid base64");
+                raw = null;
+            }
+            // Accept any high-entropy secret (e.g. a platform-generated value): if it is not exactly 32 base64 bytes,
+            // derive the AES-256 key from it with SHA-256. Short secrets are still rejected.
+            if ((raw == null || raw.length != 32) && k.trim().length() >= 32) {
+                try {
+                    raw = java.security.MessageDigest.getInstance("SHA-256").digest(k.trim().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                } catch (java.security.NoSuchAlgorithmException e) {
+                    throw new IllegalStateException(e);
+                }
             }
         }
         if (raw == null || raw.length != 32) {

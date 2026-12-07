@@ -71,6 +71,14 @@ class SecurityPrimitivesTest {
     }
 
     @Test
+    void platformGeneratedSecretIsAcceptedButShortSecretIsNot() {
+        CryptoService derived = new CryptoService(props("x".repeat(40), "Zq3k9TnV8wLp2RcY7mHs4BdX6fJu1GaE0oNi5KtW"));
+        assertTrue(derived.configured());
+        assertEquals("secret", derived.decrypt(derived.encrypt("secret")));
+        assertFalse(new CryptoService(props("x".repeat(40), "too-short")).configured());
+    }
+
+    @Test
     void rolesAreOrderedAndDemoIsIsolated() {
         assertTrue(Role.ADMIN.atLeast(Role.MAINTAINER));
         assertFalse(Role.VIEWER.atLeast(Role.DEVELOPER));

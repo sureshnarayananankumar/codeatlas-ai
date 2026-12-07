@@ -5,7 +5,7 @@ spring:
     virtual:
       enabled: true
   datasource:
-    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/codeatlas}
+    url: ${DATABASE_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:codeatlas}}
     username: ${DATABASE_USERNAME:codeatlas}
     password: ${DATABASE_PASSWORD:codeatlas}
     hikari:

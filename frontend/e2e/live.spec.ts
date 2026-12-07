@@ -2,7 +2,8 @@ import { expect, test } from '@playwright/test';
 
 /**
  * Smoke test against the real deployment:
- *   E2E_LIVE_URL=https://<frontend> E2E_EMAIL=demo@codeatlas.dev E2E_PASSWORD=... npx playwright test live
+ *   E2E_LIVE_URL=https://<frontend> npx playwright test live              (one-click demo)
+ *   E2E_LIVE_URL=... E2E_EMAIL=... E2E_PASSWORD=... npx playwright test live (password sign-in)
  */
 const live = process.env['E2E_LIVE_URL'];
 test.skip(!live, 'set E2E_LIVE_URL to run against a deployment');
@@ -10,9 +11,13 @@ test.setTimeout(180_000);
 
 test('live: sign in, ask a cited question, open benchmarks', async ({ page }) => {
   await page.goto('/');
-  await page.getByLabel('E-mail').fill(process.env['E2E_EMAIL'] ?? '');
-  await page.getByLabel('Password', { exact: true }).fill(process.env['E2E_PASSWORD'] ?? '');
-  await page.getByRole('button', { name: 'Sign in' }).click();
+  if (process.env['E2E_PASSWORD']) {
+    await page.getByLabel('E-mail').fill(process.env['E2E_EMAIL'] ?? '');
+    await page.getByLabel('Password', { exact: true }).fill(process.env['E2E_PASSWORD']);
+    await page.getByRole('button', { name: 'Sign in' }).click();
+  } else {
+    await page.getByRole('button', { name: /Try the demo/ }).click();
+  }
   await expect(page.getByRole('heading', { name: 'Executive dashboard' })).toBeVisible({ timeout: 120_000 });
   await page.getByRole('link', { name: 'RAG search' }).click();
   await page.getByLabel('Question').fill('What HTTP status is returned when the rate limit is exceeded?');

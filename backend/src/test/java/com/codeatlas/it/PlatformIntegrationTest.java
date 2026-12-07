@@ -107,6 +107,15 @@ class PlatformIntegrationTest {
     }
 
     @Test
+    void oneClickDemoSignsInAsRestrictedDemoUser() throws Exception {
+        String body = mvc.perform(post("/api/auth/demo")).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        assertTrue(body.contains("\"role\":\"DEMO\""), body);
+        assertTrue(body.contains("demo@codeatlas.dev"), body);
+        assertFalse(body.contains("ADMIN"), body);
+    }
+
+    @Test
     void badPasswordIsRejectedWithoutRevealingAccounts() throws Exception {
         mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON).content("{\"email\":\"admin@codeatlas.dev\",\"password\":\"wrong-password\"}"))
                 .andExpect(status().isUnauthorized()).andExpect(jsonPath("$.detail").value("Invalid e-mail or password"));
