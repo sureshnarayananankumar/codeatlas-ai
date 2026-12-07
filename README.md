@@ -9,7 +9,26 @@ Enterprise AI engineering platform featuring **advanced RAG**, **multi-agent AI*
 ![Java 21](https://img.shields.io/badge/Java-21-blue) ![Spring Boot 4.2](https://img.shields.io/badge/Spring%20Boot-4.2-6db33f) ![Angular 22](https://img.shields.io/badge/Angular-22-dd0031) ![License MIT](https://img.shields.io/badge/license-MIT-lightgrey)
 
 <!-- LIVE-DEMO:START -->
-**Live demo:** being deployed. The URL and the demo login go here once deployment has been verified.
+### Live demo
+
+| | |
+|---|---|
+| **App** | https://sureshnarayananankumar.github.io/codeatlas-ai/ |
+| **API** | https://codeatlas-api-r0sv.onrender.com ([health](https://codeatlas-api-r0sv.onrender.com/actuator/health), [OpenAPI](https://codeatlas-api-r0sv.onrender.com/swagger-ui.html)) |
+| **Sign in** | Click **Try the demo (no sign-up)**: a restricted `DEMO` role on synthetic data. There is no shared password. |
+
+The demo account can search, ask questions and run agents. It cannot create API tokens, change providers, see
+administration or write to GitHub: approved side effects are simulated and only recorded in the audit log.
+The API runs on Render's free tier and sleeps when idle, so the first request can take about a minute.
+Stack: Render (API, Docker) · Neon (PostgreSQL + pgvector) · GitHub Pages (frontend) · Google Gemini (`gemini-3.5-flash-lite`, `gemini-embedding-001`).
+
+| Cited RAG answer | Agent run paused for human approval |
+|---|---|
+| ![RAG search](docs/screenshots/rag-search.jpg) | ![Agent approval](docs/screenshots/agent-approval.jpg) |
+| **Completed multi-agent trace** | **RAG evaluation (CI benchmark)** |
+| ![Agent trace](docs/screenshots/agent-trace.jpg) | ![RAG evaluation](docs/screenshots/rag-evaluation.jpg) |
+
+Screenshots are taken from the deployed app on 2026-12-07.
 <!-- LIVE-DEMO:END -->
 
 ---

@@ -13,9 +13,25 @@
 ```bash
 mvn -B verify                                   # all Java suites (Docker needed for Testcontainers)
 cd frontend && npm run test:ci && npx playwright test
-E2E_LIVE_URL=https://<site> E2E_EMAIL=... E2E_PASSWORD=... npx playwright test e2e/live.spec.ts
+E2E_LIVE_URL=https://<site> npx playwright test e2e/live.spec.ts   # uses the one-click demo
 ```
 
 <!-- TEST-REPORT:START -->
-The latest execution report is in the CI run summary and the uploaded `java-test-reports` and `playwright-report` artifacts.
+Latest report: [CI run #12](https://github.com/sureshnarayananankumar/codeatlas-ai/actions/runs/47800403693) on 2026-12-07, all green.
+
+| Suite | Tool | Tests | Result |
+|---|---|---|---|
+| ai-engine: retrieval, metrics, agents, guardrails | JUnit 5 | 30 | 30 passed |
+| backend: Testcontainers integration (Postgres 16 + pgvector, full Spring context) | JUnit 5, Spring Boot Test, Testcontainers | 11 | 11 passed |
+| backend: provider adapters, gateway router (retry/fallback) | JUnit 5, Mockito | 12 | 12 passed |
+| backend: security primitives, DB URL parsing, demo seeding | JUnit 5 | 10 | 10 passed |
+| mcp-server: JSON-RPC protocol, STDIO + HTTP transports | JUnit 5 | 6 | 6 passed |
+| developer-cli: commands and config | JUnit 5 | 6 | 6 passed |
+| frontend: services and components | Vitest | 9 | 9 passed |
+| frontend: UI journeys against a mocked API | Playwright | 8 | 8 passed |
+| **Total** | | **92** | **92 passed, 0 failed** |
+
+The live Playwright spec (`e2e/live.spec.ts`) is skipped in CI because it needs a deployment URL. Its journey (one-click
+demo sign-in → cited RAG answer → evaluation page) was run by hand against the live deployment on 2026-12-07, and so was a
+multi-agent issue-triage run through the human-approval gate. Screenshots are in `docs/screenshots/`.
 <!-- TEST-REPORT:END -->
