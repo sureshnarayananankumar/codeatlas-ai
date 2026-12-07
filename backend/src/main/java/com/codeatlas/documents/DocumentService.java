@@ -57,12 +57,17 @@ public class DocumentService {
         String coll = collection == null || collection.isBlank() ? "default" : collection.trim();
         String sha = CryptoService.sha256(bytes);
         var existing = docs.findByTenantIdAndSha256AndCollection(caller.tenantId(), sha, coll);
-        if (existing.isPresent()) return existing.get();
-        if (docs.countByTenantId(caller.tenantId()) >= MAX_DOCS_PER_TENANT) {
+        // Same content already indexed: idempotent. A previous FAILED attempt (e.g. provider outage or a bad key
+        // that has since been fixed) is retried in place instead of being returned as-is forever.
+        if (existing.isPresent() && !"FAILED".equals(existing.get().getStatus())) return existing.get();
+        if (existing.isEmpty() && docs.countByTenantId(caller.tenantId()) >= MAX_DOCS_PER_TENANT) {
             throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "Document limit reached for this organisation");
         }
         DocumentParser.Parsed parsed = parser.parse(safeName, bytes);
-        SourceDocument doc = docs.save(SourceDocument.create().setTenantId(caller.tenantId()).setTitle(title != null ? title : safeName)
+        if (existing.isPresent()) chunks.deleteByDocument(caller.tenantId(), existing.get().getId());
+        SourceDocument doc = existing.isPresent()
+                ? docs.save(existing.get().setStatus("PROCESSING").setError(null))
+                : docs.save(SourceDocument.create().setTenantId(caller.tenantId()).setTitle(title != null ? title : safeName)
                 .setSourceName(safeName).setContentType(parsed.contentType()).setKind(kind).setCollection(coll).setRepositoryId(repositoryId)
                 .setSizeBytes(bytes.length).setSha256(sha).setCreatedBy(caller.userId()).setStatus("PROCESSING"));
         try {
